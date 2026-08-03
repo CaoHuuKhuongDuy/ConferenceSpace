@@ -2109,8 +2109,11 @@
             "text_understood": "Understood",
             "text_confirming": "Confirming...",
             "text_removing": "Removing...",
-            "text_remove_success": "Reviewer removed from this submission.",
-            "text_remove_failed": "Failed to remove reviewer."
+              "text_remove_success": "Reviewer removed from this submission.",
+            "text_remove_failed": "Failed to remove reviewer.",
+            "text_reinvite": "Re-invite",
+            "text_reinviting": "Re-inviting...",
+            "text_reinvite_failed": "Failed to re-invite reviewer."
           },
           "conference-cfp": {
             "prop_description_docx_format": ".docx format",
@@ -2374,6 +2377,7 @@
             "text_all_tracks": "All Tracks",
             "text_assign_reviewers": "Assign Reviewers",
             "text_completed": "Completed",
+            "text_declined": "Declined",
             "text_draft": "Draft",
             "text_export_csv": "Export CSV",
             "text_general": "General",
@@ -2560,7 +2564,13 @@
               "text_confirm_invites_success_title": "Invitations confirmed",
               "text_confirm_invites_success_description": "Reviewers have been notified and can now see invitations.",
               "text_confirm_invites_failed_title": "Failed to confirm invitations",
-              "text_confirm_invites_failed_description": "Could not confirm invitations for this paper."
+              "text_confirm_invites_failed_description": "Could not confirm invitations for this paper.",
+              "text_reinvite": "Re-invite",
+              "text_reinviting": "Re-inviting...",
+              "text_reinvite_success_title": "Reviewer re-invited",
+              "text_reinvite_success_description": "The reviewer has been notified and can respond again.",
+              "text_reinvite_failed_title": "Re-invite failed",
+              "text_reinvite_failed_description": "Could not re-invite this reviewer."
             },
             "components": {
               "prop_label_accept": "Accept",
@@ -3342,6 +3352,8 @@
           "text_audit_workflow_failed_override_logged": "The review audit workflow failed to complete. You can still submit, but this override will be logged.",
           "text_submit_anyway": "Submit anyway",
           "text_submit_without_completed_audit": "Submit without completed audit?",
+          "prop_title_submission_blocked": "Review audit found blocking issues",
+          "prop_description_resolve_the_active_blocking_audit_findings": "The audit found issues that may affect review quality. Resolve them or confirm that you want to submit anyway.",
           "text_view_full_reviewer_guide_rarr": "View full reviewer guide"
         },
         "invitation-dialog": {

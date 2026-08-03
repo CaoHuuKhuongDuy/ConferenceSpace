@@ -2110,7 +2110,10 @@
             "text_confirming": "Đang xác nhận...",
             "text_removing": "Đang gỡ...",
             "text_remove_success": "Đã gỡ phản biện khỏi bài nộp này.",
-            "text_remove_failed": "Không thể gỡ phản biện."
+            "text_remove_failed": "Không thể gỡ phản biện.",
+            "text_reinvite": "Mời lại",
+            "text_reinviting": "Đang mời lại...",
+            "text_reinvite_failed": "Không thể mời lại phản biện."
           },
           "conference-cfp": {
             "prop_description_docx_format": "định dạng .docx",
@@ -2374,6 +2377,7 @@
             "text_all_tracks": "Tất cả track",
             "text_assign_reviewers": "Chỉ định phản biện",
             "text_completed": "Hoàn thành",
+            "text_declined": "Đã từ chối",
             "text_draft": "Nháp",
             "text_export_csv": "Xuất CSV",
             "text_general": "Chung",
@@ -2560,7 +2564,13 @@
               "text_confirm_invites_success_title": "Đã xác nhận lời mời",
               "text_confirm_invites_success_description": "Phản biện đã được thông báo và có thể thấy lời mời.",
               "text_confirm_invites_failed_title": "Xác nhận lời mời thất bại",
-              "text_confirm_invites_failed_description": "Không thể xác nhận lời mời cho bài nộp này."
+              "text_confirm_invites_failed_description": "Không thể xác nhận lời mời cho bài nộp này.",
+              "text_reinvite": "Mời lại",
+              "text_reinviting": "Đang mời lại...",
+              "text_reinvite_success_title": "Đã mời lại phản biện",
+              "text_reinvite_success_description": "Phản biện đã được thông báo và có thể phản hồi lại.",
+              "text_reinvite_failed_title": "Mời lại thất bại",
+              "text_reinvite_failed_description": "Không thể mời lại phản biện này."
             },
             "components": {
               "prop_label_accept": "Chấp nhận",
@@ -3342,6 +3352,8 @@
           "text_audit_workflow_failed_override_logged": "Quy trình kiểm tra chất lượng không hoàn tất. Bạn vẫn có thể gửi, nhưng thao tác bỏ qua sẽ được ghi nhận.",
           "text_submit_anyway": "Vẫn gửi",
           "text_submit_without_completed_audit": "Gửi khi chưa hoàn tất kiểm tra?",
+          "prop_title_submission_blocked": "Kiểm tra chất lượng phát hiện vấn đề cần lưu ý",
+          "prop_description_resolve_the_active_blocking_audit_findings": "Kiểm tra phát hiện các vấn đề có thể ảnh hưởng đến chất lượng phản biện. Hãy khắc phục hoặc xác nhận rằng bạn vẫn muốn gửi.",
           "text_view_full_reviewer_guide_rarr": "Xem hướng dẫn phản biện đầy đủ &rarr;"
         },
         "invitation-dialog": {
