@@ -1,0 +1,159 @@
+================================================================================
+HƯỚNG DẪN CÀI ĐẶT
+Đề tài: ConferenceSpace - Hệ thống quản lý hội thảo học thuật tích hợp AI
+Mã đề tài: T826_DA_HTTT05
+================================================================================
+
+1. GIỚI THIỆU
+-------------
+ConferenceSpace là hệ thống quản lý hội thảo (conference management) gồm 3 thành
+phần chính:
+  - Backend API (Go/Gin)          : thư mục src/backend
+  - Frontend Web (Next.js)        : thư mục src/frontend
+  - AI Service (FastAPI/Python)   : thư mục src/ai-service
+  - Cơ sở dữ liệu                 : thư mục src/co_so_du_lieu
+
+LƯU Ý: File mã nguồn KHÔNG bao gồm thư viện (dependencies). Cần cài đặt thư
+viện theo hướng dẫn dưới đây.
+
+
+2. YÊU CẦU PHẦN CỨNG / HỆ ĐIỀU HÀNH
+------------------------------------
+  - Hệ điều hành: Windows 10/11, macOS 12+, hoặc Linux (Ubuntu 22.04+)
+  - RAM: tối thiểu 8 GB (khuyến nghị 16 GB)
+  - Ổ cứng: tối thiểu 5 GB trống
+  - Docker Desktop (hoặc Docker Engine + Docker Compose) để chạy PostgreSQL,
+    Neo4j, Redis
+
+
+3. CÔNG CỤ VÀ MÔI TRƯỜNG PHÁT TRIỂN
+------------------------------------
+Cần cài đặt các công cụ sau (phiên bản tối thiểu):
+
+  a) Docker & Docker Compose
+     - https://docs.docker.com/get-docker/
+     - Dùng để chạy PostgreSQL 15, Neo4j 5.15, Redis 7
+
+  b) Go (Golang) 1.24+
+     - https://go.dev/dl/
+     - Dùng cho backend API
+
+  c) Node.js 18+ và pnpm 9+
+     - Node: https://nodejs.org/
+     - pnpm: npm install -g pnpm@9
+     - Dùng cho frontend Next.js
+
+  d) Python 3.11+ và Poetry
+     - Python: https://www.python.org/downloads/
+     - Poetry: https://python-poetry.org/docs/#installation
+     - Dùng cho AI Service
+
+  e) golang-migrate (tùy chọn, backend tự cài qua Makefile)
+     - go install -tags 'postgres' github.com/golang-migrate/migrate/v4/cmd/migrate@latest
+
+  f) Git (tùy chọn, để clone/quản lý mã nguồn)
+
+
+4. CÀI ĐẶT THƯ VIỆN / PHỤ THUỘC (KHÔNG CÓ TRONG MÃ NGUỒN)
+----------------------------------------------------------
+
+4.1. Backend (Go)
+  cd src/backend
+  go mod download
+
+4.2. Frontend (Node.js)
+  cd src/frontend
+  pnpm install
+
+4.3. AI Service (Python)
+  cd src/ai-service
+  poetry install
+
+4.4. Docker images (tự động khi chạy docker compose)
+  - postgres:15-alpine
+  - neo4j:5.15-community
+  - redis:7-alpine
+
+
+5. CẤU HÌNH BIẾN MÔI TRƯỜNG
+----------------------------
+
+5.1. Backend
+  cd src/backend
+  copy .env.example .env        (Windows)
+  cp .env.example .env          (macOS/Linux)
+
+  Các biến quan trọng:
+    DB_HOST=localhost
+    DB_PORT=5432
+    DB_USER=postgres
+    DB_PASSWORD=postgres
+    DB_NAME=conferencespace
+    NEO4J_URI=bolt://localhost:7687
+    NEO4J_USERNAME=neo4j
+    NEO4J_PASSWORD=conferencespace
+
+5.2. AI Service
+  cd src/ai-service
+  copy .env.example .env
+  cp .env.example .env
+
+  Cần cấu hình:
+    POSTGRES_DSN=postgresql+asyncpg://postgres:postgres@localhost:5432/conferencespace
+    REDIS_URL=redis://localhost:6379/0
+    BACKEND_API_BASE_URL=http://localhost:8080
+    OPENROUTER_API_KEY=<khóa API của bạn>   (hoặc Gemini tương đương)
+
+5.3. Frontend
+  cd src/frontend
+  copy .env.example .env.local
+  cp .env.example .env.local
+
+  Các biến quan trọng:
+    NEXT_PUBLIC_API_BASE_URL=http://localhost:8080
+    BACKEND_API_BASE_URL=http://localhost:8080
+    AI_SERVICE_BASE_URL=http://localhost:8090
+
+
+6. CÀI ĐẶT CƠ SỞ DỮ LIỆU
+------------------------
+
+Cách 1 - Dùng Docker Compose + migrations (khuyến nghị khi phát triển):
+  cd src/backend
+  docker compose up -d postgres neo4j redis
+  make migrate-up
+  make neo4j-init
+  cd ../ai-service
+  poetry run alembic upgrade head
+
+Cách 2 - Import schema từ file (dùng cho cài đặt nhanh / demo):
+  cd src/backend
+  docker compose up -d postgres neo4j redis
+
+  # PostgreSQL - import schema đầy đủ (public + ai)
+  docker exec -i conferencespace-db psql -U postgres -d conferencespace \
+    < ../co_so_du_lieu/postgres_schema.sql
+
+  # Neo4j - tạo constraint và index
+  docker exec -i conferencespace-neo4j \
+    cypher-shell -u neo4j -p conferencespace -d neo4j \
+    < ../co_so_du_lieu/neo4j_schema.cypher
+
+Thông tin kết nối mặc định:
+  PostgreSQL : localhost:5432, user postgres, pass postgres, DB conferencespace
+  Neo4j Bolt : localhost:7687, user neo4j, pass conferencespace
+  Neo4j UI   : http://localhost:7474
+  Redis      : localhost:6379
+
+
+7. KIỂM TRA CÀI ĐẶT
+-------------------
+  docker compose -f src/backend/docker-compose.yml ps
+  # Tất cả service postgres, neo4j, redis phải ở trạng thái healthy/up
+
+  docker exec conferencespace-db psql -U postgres -d conferencespace -c "\dt"
+  # Hiển thị danh sách bảng (khoảng 41 bảng)
+
+Xem thêm: HuongDanSuDung.txt để biết cách chạy ứng dụng.
+
+================================================================================

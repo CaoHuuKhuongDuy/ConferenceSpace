@@ -1,0 +1,122 @@
+================================================================================
+HƯỚNG DẪN SỬ DỤNG - BIÊN DỊCH VÀ CHẠY CHƯƠNG TRÌNH
+Đề tài: ConferenceSpace
+Mã đề tài: T826_DA_HTTT05
+================================================================================
+
+1. CẤU TRÚC THƯ MỤC MÃ NGUỒN
+-----------------------------
+T826_DA_HTTT05/
+  src/
+    backend/         - API server (Go)
+    frontend/        - Giao diện web (Next.js)
+    ai-service/      - Dịch vụ AI (FastAPI)
+    co_so_du_lieu/   - File schema PostgreSQL và Neo4j
+    deployment/      - Cấu hình triển khai production (tùy chọn)
+    devtool/         - Công cụ seed dữ liệu demo (tùy chọn)
+  HuongDanCaiDat.txt
+  HuongDanSuDung.txt
+
+
+2. THỨ TỰ CHẠY (MÔI TRƯỜNG PHÁT TRIỂN)
+---------------------------------------
+Chạy lần lượt 3 terminal. Đảm bảo đã cài đặt thư viện theo HuongDanCaiDat.txt.
+
+
+BƯỚC 1 - Khởi động cơ sở dữ liệu và Backend API
+------------------------------------------------
+  cd src/backend
+  docker compose up -d postgres neo4j redis
+  make dev
+
+  # make dev sẽ: chờ DB sẵn sàng, chạy migrations, khởi tạo Neo4j, start API
+  API chạy tại: http://localhost:8080
+  Swagger UI  : http://localhost:8080/swagger/index.html
+
+
+BƯỚC 2 - Khởi động AI Service
+------------------------------
+  cd src/ai-service
+  poetry run alembic upgrade head
+  poetry run uvicorn app.main:app --reload --port 8090
+
+  AI Service: http://localhost:8090
+  Health check: http://localhost:8090/health
+
+
+BƯỚC 3 - Khởi động Frontend
+----------------------------
+  cd src/frontend
+  pnpm dev
+
+  Ứng dụng web: http://localhost:3000
+
+
+3. BIÊN DỊCH / BUILD PRODUCTION
+-------------------------------
+
+3.1. Backend
+  cd src/backend
+  go build -o bin/server ./cmd/server
+  ./bin/server
+
+3.2. Frontend
+  cd src/frontend
+  pnpm build
+  pnpm start          # chạy production tại localhost:3000
+
+3.3. AI Service
+  cd src/ai-service
+  poetry run uvicorn app.main:app --host 0.0.0.0 --port 8090
+
+
+4. CHẠY BẰNG DOCKER (TOÀN BỘ)
+------------------------------
+  cd src/backend
+  docker compose up -d --build
+
+  Frontend vẫn cần chạy riêng (hoặc dùng deployment/ cho production):
+  cd src/frontend && pnpm install && pnpm build && pnpm start
+
+
+5. NẠP DỮ LIỆU DEMO (TÙY CHỌN)
+-------------------------------
+Sau khi backend đã chạy:
+  cd src/devtool/seeder
+  pip install -r requirements.txt    (nếu có)
+  python seed_demo.py
+
+Xem chi tiết: src/devtool/seeder/README.md
+
+
+6. CÁC LỆNH KIỂM THỬ
+---------------------
+  Backend     : cd src/backend && make test
+  Frontend    : cd src/frontend && pnpm test:run
+  AI Service  : cd src/ai-service && poetry run pytest
+
+
+7. DỪNG CHƯƠNG TRÌNH
+--------------------
+  Ctrl+C tại mỗi terminal đang chạy server.
+
+  Dừng Docker:
+  cd src/backend
+  docker compose down
+
+
+8. XỬ LÝ LỖI THƯỜNG GẶP
+------------------------
+  - Port 5432/6379/7687/8080/8090/3000 bị chiếm:
+    Đổi port trong docker-compose.yml hoặc .env, hoặc tắt process đang dùng port.
+
+  - Lỗi kết nối database:
+    Kiểm tra docker compose ps, chờ postgres/neo4j healthy trước khi chạy API.
+
+  - Lỗi AI Service 503:
+    Kiểm tra Redis, Postgres và BACKEND_API_BASE_URL trong .env.
+
+  - Frontend không gọi được API:
+    Kiểm tra NEXT_PUBLIC_API_BASE_URL và BACKEND_API_BASE_URL trong .env.local.
+
+================================================================================
